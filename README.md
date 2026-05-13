@@ -78,6 +78,15 @@ El sistema sigue los más estrictos estándares de la industria en cuanto a gest
 
 ---
 
+## 📚 Documentación y Modelado de Datos
+
+Toda la estructura arquitectónica de la base de datos ha sido rigurosamente documentada. En el directorio `/docs` de este repositorio encontrarás los siguientes recursos fundamentales para la ingeniería del sistema:
+
+* **Modelo Entidad-Relación:** `docs/Modelo Entidad-Relacion.png` (Diagrama visual del esquema de la base de datos).
+* **Diccionario de Datos:** `docs/KRCP_Diccionario_de_Datos.docx` (Definición exhaustiva de tablas, campos, tipos de datos y constraints).
+
+---
+
 ## 🏗️ Arquitectura de Integración
 
 Este sistema aprovecha un diseño limpio (Clean Architecture) implementando un patrón de inyección de dependencias transitorio y de ámbito (Scoped) en .NET 8. 

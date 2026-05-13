@@ -29,7 +29,11 @@ Sigue estos pasos para desplegar el sistema localmente en tu entorno de desarrol
 ### 3. Frontend (React + Vite)
 1. Navega al directorio del frontend: `cd frontend`
 2. Instala las dependencias: `npm install`
-3. Inicia la aplicación: `npm run dev` (el frontend se levantará en `http://localhost:5173`).
+3. Configura las variables de entorno del cliente: Crea un archivo `.env` en la raíz de la carpeta `frontend` y establece la ruta del backend:
+   ```env
+   VITE_API_BASE_URL="http://localhost:5086/api"
+   ```
+4. Inicia la aplicación: `npm run dev` (el frontend se levantará en `http://localhost:5173`).
 
 ---
 
@@ -43,7 +47,8 @@ Si deseas desplegar el sistema directamente sobre la máquina host para un entor
 
 2. **Paso 2: Configuración de Entorno**
    * El sistema está optimizado para funcionar sobre un servidor **SQL Server local**. Asegúrate de que el servicio esté corriendo.
-   * Copia el archivo `.env.example` en la raíz del Backend, renómbralo a `.env` y rellena las credenciales (`CONNECTION_STRING`, `GROQ_API_KEY`, `RESEND_API_KEY`).
+   * **Backend:** Copia el archivo `.env.example` en la raíz de `KRCP_ShopFloorAPI`, renómbralo a `.env` y rellena las credenciales (`CONNECTION_STRING`, `GROQ_API_KEY`, `RESEND_API_KEY`).
+   * **Frontend:** Crea un archivo `.env` en la raíz de `frontend` y configura la ruta pública de tu API de producción (ej: `VITE_API_BASE_URL="http://mi-servidor.local:5086/api"`).
 
 3. **Paso 3: Compilación y Ejecución (Release)**
    * **Backend:** Ejecuta `dotnet build -c Release` seguido de `dotnet run -c Release`. La API quedará escuchando las peticiones en el puerto configurado. La comunicación entre Frontend y Backend ya está gestionada mediante políticas CORS flexibles establecidas en `Program.cs`.

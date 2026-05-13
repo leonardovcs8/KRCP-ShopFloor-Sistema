@@ -1,0 +1,6 @@
+@KRCP_ShopFloorAPI_HostAddress = http://localhost:5086
+
+GET {{KRCP_ShopFloorAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
